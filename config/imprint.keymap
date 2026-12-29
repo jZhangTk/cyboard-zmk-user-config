@@ -17,10 +17,10 @@
             bindings =
                 <&kp ENTER>,
                 <&macro_wait_time 5>,
+                <&macro_tap_time 5>,
                 <&kp FSLH &kp P &kp L &kp A &kp Y &kp E &kp R &kp S>;
 
             label = "PLAYERS";
-            tap-ms = <10>;
         };
 
         players1: players1 {
@@ -101,13 +101,13 @@
             bindings =
                 <&kp ENTER>,
                 <&macro_wait_time 5>,
+                <&macro_tap_time 5>,
                 <&kp FSLH &kp N &kp O &kp P &kp I &kp C &kp K &kp U>,
                 <&macro_wait_time 100>,
                 <&macro_tap_time 100>,
                 <&kp P &kp ENTER>;
 
             label = "NOPICKUP";
-            tap-ms = <10>;
         };
     };
 
@@ -121,9 +121,9 @@
 &kp TAB    &kp Q   &kp W   &kp E     &kp R      &kp T                  &kp Y      &kp U      &kp I      &kp O    &kp P     &kp BSLH
 &kp CAPS   &kp A   &kp S   &kp D     &kp F      &kp G                  &kp H      &kp J      &kp K      &kp L    &kp SEMI  &kp SQT
 &kp LSHFT  &kp Z   &kp X   &kp C     &kp V      &kp B                  &kp N      &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
-&kp LCTRL  &mo 4   &mo 6   &kp LALT  &kp LGUI                                     &kp RGUI   &kp RALT   &mo 8    &mo 5     &kp RCTRL
+&kp LCTRL  &mo 4   &mo 6   &kp LALT  &kp LGUI                                     &kp RGUI   &mo 7      &mo 8    &mo 5     &kp RCTRL
                                      &kp SPACE  &kp BSPC  &kp ENTER    &kp ENTER  &kp DEL    &kp SPACE
-                                     &kp LBKT   &kp RBKT  &lt 3 ESC    &lt 7 ESC  &kp MINUS  &kp EQUAL
+                                     &kp LBKT   &kp RBKT  &lt 3 ESC    &kp ESC    &kp MINUS  &kp EQUAL
             >;
         };
 
@@ -236,23 +236,23 @@
 // right hand trackball configuration
 
 &trackball_peripheral_listener {
-    input-processors =
-        <&zip_xy_scaler 4 1>;
-        // activate layer 3 within 500ms of the trackball moving
-        // <&zip_temp_layer 8 500>;
+    input-processors = <&zip_xy_scaler 4 1>;
+
+    // activate layer 3 within 500ms of the trackball moving
+    // <&zip_temp_layer 8 500>;
 };
 
 //left hand trackball configuration
 
 &trackball_central_listener {
     input-processors =
-        // multiply sensitivity by 1, divide by 3 (make it slower for scrolling)
+        // multiply sensitivity by 1, divide by 3 (make it slower for scrolling),
         <&zip_xy_scaler 1 8>,
         <&zip_x_scaler 1 8>,
         <&zip_y_scaler 1 8>,
         <&zip_scroll_scaler 1 16>,
-        // make this trackball output scrolling events by default instead of cursor movement
+        // make this trackball output scrolling events by default instead of cursor movement,
         <&zip_xy_to_scroll_mapper>,
-        // invert vertical scrolling so that the view moves in the same direction as the top of the trackball.
+        // invert vertical scrolling so that the view moves in the same direction as the top of the trackball.,
         <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>;
 };
