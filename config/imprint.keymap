@@ -21,6 +21,8 @@
                 <&kp FSLH &kp P &kp L &kp A &kp Y &kp E &kp R &kp S>;
 
             label = "PLAYERS";
+            wait-ms = <100>;
+            tap-ms = <100>;
         };
 
         players1: players1 {
